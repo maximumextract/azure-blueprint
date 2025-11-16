@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Microsoft Azure Onboarding – Service Blueprint</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card: #111827;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --transition-fast: 0.18s ease-out;
+      --lane-label-width: 190px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 50%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Navigation */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to right, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.9));
+      border-bottom: 1px solid rgba(31, 41, 55, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 28px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: conic-gradient(
+        from 180deg,
+        #0078d4,
+        #31d2f7,
+        #7bca45,
+        #ffd331,
+        #ff8c00,
+        #0078d4
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.9),
+        0 0 18px rgba(56, 189, 248, 0.4);
+    }
+
+    .nav-logo-inner {
+      width: 14px;
+      height: 14px;
+      background: #020617;
+      border-radius: 4px;
+      box-shadow: inset 0 0 8px rgba(15, 23, 42, 0.9);
+    }
+
+    .nav-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-subtitle {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+    }
+
+    .nav-link {
+      position: relative;
+      padding: 4px 0;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #3b82f6, #22c55e);
+      border-radius: 999px;
+      transition: width var(--transition-fast);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-badge {
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: radial-gradient(circle at top left, #111827 0, transparent 55%);
+    }
+
+    .nav-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at center, #22c55e 0, #15803d 45%, #052e16 100%);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+    }
+
+    /* Layout */
+    .page-wrapper {
+      max-width: 1180px;
+      margin: 24px auto 48px auto;
+      padding: 0 18px 40px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title-pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .section-description {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .divider {
+      height: 1px;
+      width: 100%;
+      border: 0;
+      background: radial-gradient(circle at left, rgba(148, 163, 184, 0.6) 0, transparent 55%);
+      opacity: 0.8;
+      margin: 10px 0 26px;
+    }
+
+    /* Overview Cards */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #0f172a 0, #020617 60%);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.08), transparent 55%);
+      pointer-events: none;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+      z-index: 1;
+      position: relative;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-badge {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+    }
+
+    .icon-chip {
+      width: 22px;
+      height: 22px;
+      border-radius: 9px;
+      background: radial-gradient(circle at top, #1d4ed8 0, #1f2937 60%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(37, 99, 235, 0.5);
+      box-shadow: 0 0 14px rgba(37, 99, 235, 0.7);
+      flex-shrink: 0;
+    }
+
+    .icon-chip svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: #eff6ff;
+      stroke-width: 1.5;
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: #d1d5db;
+      background: radial-gradient(circle at top, rgba(55, 65, 81, 0.9), #020617);
+    }
+
+    /* Swimlane Blueprint */
+    .blueprint-shell {
+      background: radial-gradient(circle at top left, #020617 0, #000 60%);
+      border-radius: 20px;
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      box-shadow: var(--shadow-soft);
+      padding: 14px 14px 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blueprint-shell::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at top left, rgba(59, 130, 246, 0.16), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.1), transparent 60%);
+      mix-blend-mode: screen;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .blueprint-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .blueprint-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cbd5f5;
+    }
+
+    .blueprint-subtitle {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .legend {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+
+    .legend-dot.customer {
+      background: radial-gradient(circle at top, rgba(52, 211, 153, 0.7), rgba(22, 163, 74, 0.9));
+    }
+
+    .legend-dot.frontstage {
+      background: radial-gradient(circle at top, rgba(59, 130, 246, 0.8), rgba(37, 99, 235, 0.9));
+    }
+
+    .legend-dot.backstage {
+      background: radial-gradient(circle at top, rgba(249, 115, 22, 0.85), rgba(194, 65, 12, 0.9));
+    }
+
+    .legend-dot.support {
+      background: radial-gradient(circle at top, rgba(244, 114, 182, 0.85), rgba(190, 24, 93, 0.9));
+    }
+
+    .legend-dot.evidence {
+      background: radial-gradient(circle at top, rgba(148, 163, 184, 0.9), rgba(75, 85, 99, 1));
+    }
+
+    .blueprint-lines {
+      position: relative;
+      z-index: 1;
+      margin-top: 4px;
+      margin-bottom: 8px;
+      font-size: 10px;
+      display: grid;
+      grid-template-columns: var(--lane-label-width) 1fr;
+      column-gap: 10px;
+    }
+
+    .line-label {
+      color: rgba(156, 163, 175, 0.8);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .line-rule {
+      border-top: 1px dashed rgba(75, 85, 99, 0.9);
+      align-self: center;
+    }
+
+    .blueprint-grid {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .swimlane {
+      display: grid;
+      grid-template-columns: var(--lane-label-width) 1fr;
+      column-gap: 10px;
+      align-items: stretch;
+      padding: 6px 0;
+    }
+
+    .lane-label-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 4px;
+    }
+
+    .lane-label-main {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lane-chip {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: radial-gradient(circle at top, rgba(249, 250, 251, 0.06), rgba(15, 23, 42, 0.9));
+      color: #cbd5f5;
+    }
+
+    .lane-hint {
+      font-size: 11px;
+      color: rgba(148, 163, 184, 0.8);
+    }
+
+    .lane-stages {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      padding-top: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.7) transparent;
+    }
+
+    .lane-stages::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .lane-stages::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .lane-stages::-webkit-scrollbar-thumb {
+      background: rgba(55, 65, 81, 0.9);
+      border-radius: 999px;
+    }
+
+    .stage-card {
+      position: relative;
+      min-width: 170px;
+      max-width: 210px;
+      padding: 8px 9px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      background: radial-gradient(circle at top left, #020617 0, #020617 35%, #020617 80%);
+      background-color: rgba(15, 23, 42, 0.96);
+      cursor: pointer;
+      transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast),
+        background var(--transition-fast);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stage-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      border: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(37, 99, 235, 0.1));
+      mix-blend-mode: screen;
+    }
+
+    .stage-card:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.8);
+      border-color: rgba(96, 165, 250, 0.8);
+      background: radial-gradient(circle at top, #020617 0, #020617 45%, #020617 80%);
+    }
+
+    .stage-card:hover::before {
+      opacity: 0.32;
+    }
+
+    .stage-card.active {
+      border-color: rgba(96, 165, 250, 1);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.8), 0 20px 40px rgba(15, 23, 42, 0.95);
+      background: radial-gradient(circle at top, #020617 0, #020617 40%, #020617 80%);
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .stage-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      background: radial-gradient(circle at top, rgba(59, 130, 246, 0.9), rgba(17, 24, 39, 1));
+      color: #e5f0ff;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.9);
+    }
+
+    .stage-icon.customer {
+      background: radial-gradient(circle at top, rgba(52, 211, 153, 0.9), rgba(22, 163, 74, 1));
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+    }
+
+    .stage-icon.frontstage {
+      background: radial-gradient(circle at top, rgba(59, 130, 246, 0.94), rgba(30, 64, 175, 1));
+    }
+
+    .stage-icon.backstage {
+      background: radial-gradient(circle at top, rgba(249, 115, 22, 0.95), rgba(154, 52, 18, 1));
+    }
+
+    .stage-icon.support {
+      background: radial-gradient(circle at top, rgba(244, 114, 182, 0.95), rgba(190, 24, 93, 1));
+    }
+
+    .stage-icon.evidence {
+      background: radial-gradient(circle at top, rgba(148, 163, 184, 1), rgba(75, 85, 99, 1));
+    }
+
+    .stage-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .stage-meta {
+      font-size: 11px;
+      color: rgba(156, 163, 175, 0.85);
+      line-height: 1.4;
+    }
+
+    .stage-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    .stage-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      color: rgba(148, 163, 184, 0.95);
+    }
+
+    .stage-index {
+      font-size: 10px;
+      color: rgba(148, 163, 184, 0.7);
+    }
+
+    /* Lines overlay connectors */
+    .connector-row {
+      display: flex;
+      gap: 8px;
+      padding-left: calc(var(--lane-label-width) + 4px);
+      margin: 4px 0 0;
+      pointer-events: none;
+    }
+
+    .connector-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.7);
+      opacity: 0.7;
+    }
+
+    .connector-line {
+      flex: 1;
+      border-top: 1px dashed rgba(55, 65, 81, 0.8);
+      margin-top: 2px;
+    }
+
+    /* Details Panel */
+    .details-layout {
+      display: grid;
+      grid-template-columns: 2.1fr 1.4fr;
+      gap: 16px;
+    }
+
+    .detail-main {
+      background: radial-gradient(circle at top, #020617 0, #020617 55%);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .detail-main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.15), transparent 60%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .detail-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .detail-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .detail-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .detail-badges {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .detail-pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(75, 85, 99, 0.95);
+      color: rgba(209, 213, 219, 0.98);
+      background: radial-gradient(circle at top, rgba(31, 41, 55, 0.9), #020617);
+    }
+
+    .detail-body {
+      position: relative;
+      z-index: 1;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(148, 163, 184, 0.9);
+      margin-bottom: 2px;
+    }
+
+    .detail-highlight {
+      color: #e5e7eb;
+    }
+
+    .detail-hint {
+      font-size: 11px;
+      color: rgba(148, 163, 184, 0.85);
+      margin-top: 8px;
+    }
+
+    .detail-side {
+      background: radial-gradient(circle at top, #020617 0, #020617 55%);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      padding: 12px 12px 10px;
+      box-shadow: var(--shadow-soft);
+      font-size: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .detail-side::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at bottom left, rgba(34, 197, 94, 0.12), transparent 60%);
+      pointer-events: none;
+    }
+
+    .detail-side-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .detail-side-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 5px;
+    }
+
+    .detail-side-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .detail-side-label {
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-size: 10px;
+      color: rgba(148, 163, 184, 0.9);
+    }
+
+    .detail-side-value {
+      font-size: 12px;
+      color: #e5e7eb;
+      text-align: right;
+    }
+
+    .detail-side-footer {
+      margin-top: 8px;
+      font-size: 11px;
+      color: rgba(148, 163, 184, 0.85);
+    }
+
+    /* Evidence list chips */
+    .evidence-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .evidence-chip {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px dashed rgba(107, 114, 128, 0.95);
+      color: #e5e7eb;
+      background: radial-gradient(circle at top, rgba(31, 41, 55, 0.9), #020617);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      :root {
+        --lane-label-width: 150px;
+      }
+      .overview-grid {
+        grid-template-columns: 1fr;
+      }
+      .details-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --lane-label-width: 130px;
+      }
+      .top-nav {
+        padding: 8px 16px;
+      }
+      .nav-right {
+        display: none;
+      }
+      .page-wrapper {
+        padding: 0 14px 28px;
+      }
+      .section-title {
+        font-size: 19px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .swimlane {
+        grid-template-columns: 1fr;
+      }
+      .lane-label-wrap {
+        margin-bottom: 4px;
+      }
+      .connector-row {
+        padding-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-left">
+      <div class="nav-logo">
+        <div class="nav-logo-inner"></div>
+      </div>
+      <div>
+        <div class="nav-title">Azure Onboarding Blueprint</div>
+        <div class="nav-subtitle">Service blueprint • Microsoft Azure subscription setup</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="#overview" class="nav-link">Overview</a>
+      <a href="#blueprint" class="nav-link">Blueprint</a>
+      <a href="#details" class="nav-link">Stage Details</a>
+      <div class="nav-badge">
+        <span class="nav-badge-dot"></span>
+        Interactive swimlane map
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <!-- Overview -->
+    <section id="overview">
+      <div class="section-header">
+        <div>
+          <div class="section-title">
+            Azure Onboarding Service Blueprint
+            <span class="section-title-pill">Microsoft Azure • Subscription journey</span>
+          </div>
+        </div>
+        <div class="section-description">
+          Explore the end-to-end onboarding flow for new Azure customers, including customer actions,
+          visible portal steps, backstage automation, and supporting systems. Click any stage in the
+          blueprint to see detailed operational context.
+        </div>
+      </div>
+      <hr class="divider" />
+      <div class="overview-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="icon-chip" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="4" y="4" width="7" height="7" rx="1.5"></rect>
+                  <rect x="13" y="4" width="7" height="7" rx="1.5"></rect>
+                  <rect x="4" y="13" width="7" height="7" rx="1.5"></rect>
+                  <rect x="13" y="13" width="7" height="7" rx="1.5"></rect>
+                </svg>
+              </span>
+              Azure subscription onboarding
+            </div>
+            <span class="card-badge">End-to-end journey</span>
+          </div>
+          <div class="card-body">
+            Customer moves from initial Azure exploration through subscription creation, verification,
+            tenant configuration, and first workload deployment, supported by a mix of self-serve
+            portal flows, automated provisioning, and support operations.
+            <div class="pill-row">
+              <span class="pill">Customer journey</span>
+              <span class="pill">Azure Portal UX</span>
+              <span class="pill">ARM provisioning</span>
+              <span class="pill">Billing + identity</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="icon-chip" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 8h16M4 16h16M8 4v16" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              Blueprint structure
+            </div>
+            <span class="card-badge">Swimlanes</span>
+          </div>
+          <div class="card-body">
+            The blueprint is split into five swimlanes:
+            <div class="pill-row">
+              <span class="pill">Customer actions</span>
+              <span class="pill">Frontstage (portal)</span>
+              <span class="pill">Backstage automation</span>
+              <span class="pill">Support processes</span>
+              <span class="pill">Customer evidence</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blueprint -->
+    <section id="blueprint">
+      <div class="section-header">
+        <div>
+          <div class="section-title">
+            Interactive Swimlane Blueprint
+            <span class="section-title-pill">Click any stage card to inspect details</span>
+          </div>
+        </div>
+        <div class="section-description">
+          Swimlanes separate what the customer does, what the Azure Portal exposes, what runs behind
+          the scenes, and the systems that enable provisioning and support. Hover to preview, click to
+          inspect the operational view in detail.
+        </div>
+      </div>
+      <hr class="divider" />
+
+      <div class="blueprint-shell">
+        <div class="blueprint-header">
+          <div>
+            <div class="blueprint-title">Service Blueprint • Azure Subscription Onboarding</div>
+            <div class="blueprint-subtitle">
+              From browsing Azure to first workload deployment and support activation.
+            </div>
+          </div>
+          <div class="legend" aria-label="Legend">
+            <span class="legend-item">
+              <span class="legend-dot customer"></span> Customer
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot frontstage"></span> Frontstage
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot backstage"></span> Backstage
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot.support"></span> Support
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot evidence"></span> Evidence
+            </span>
+          </div>
+        </div>
+
+        <div class="blueprint-lines">
+          <div class="line-label">Line of Interaction</div>
+          <div class="line-rule"></div>
+        </div>
+        <div class="blueprint-lines">
+          <div class="line-label">Line of Visibility</div>
+          <div class="line-rule"></div>
+        </div>
+        <div class="blueprint-lines">
+          <div class="line-label">Line of Internal Interaction</div>
+          <div class="line-rule"></div>
+        </div>
+
+        <div class="blueprint-grid">
+          <!-- CUSTOMER ACTIONS -->
+          <div class="swimlane" data-lane="customer">
+            <div class="lane-label-wrap">
+              <div class="lane-label-main">
+                <span class="lane-chip">CA</span> Customer Actions
+              </div>
+              <div class="lane-hint">End-to-end customer journey steps</div>
+            </div>
+            <div class="lane-stages">
+              <div
+                class="stage-card"
+                data-lane="Customer Actions"
+                data-title="Browse Azure plans"
+                data-kind="Customer"
+                data-index="CA-1"
+                data-purpose="Explore pricing, regions, and service options."
+                data-inputs="Marketing site, pricing calculator, documentation."
+                data-outputs="Interest in Azure, preferred region and budget expectations."
+                data-evidence="Pricing pages, service overviews, comparison tables."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon customer">CA</div>
+                  <div class="stage-title">Browse Azure plans</div>
+                </div>
+                <div class="stage-meta">Customer explores Azure pricing, services, and benefits.</div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Discovery</span>
+                  <span class="stage-index">1</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Customer Actions"
+                data-title="Create Microsoft Account"
+                data-kind="Customer"
+                data-index="CA-2"
+                data-purpose="Obtain a Microsoft identity to access Azure Portal."
+                data-inputs="Email, password, identity details, MFA method."
+                data-outputs="New Microsoft Account with MFA configured."
+                data-evidence="Account creation confirmation, sign-in UI."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon customer">CA</div>
+                  <div class="stage-title">Create Microsoft Account</div>
+                </div>
+                <div class="stage-meta">Customer signs up or signs in with a Microsoft identity.</div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Identity</span>
+                  <span class="stage-index">2</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Customer Actions"
+                data-title="Submit Azure subscription request"
+                data-kind="Customer"
+                data-index="CA-3"
+                data-purpose="Initiate Azure subscription creation for the tenant."
+                data-inputs="Chosen offer, tenant type, contact information."
+                data-outputs="Pending subscription request with selected options."
+                data-evidence="Subscription setup wizard screens, progress indicators."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon customer">CA</div>
+                  <div class="stage-title">Submit Azure subscription request</div>
+                </div>
+                <div class="stage-meta">Customer starts Azure subscription setup in the Portal.</div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Subscription</span>
+                  <span class="stage-index">3</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Customer Actions"
+                data-title="Provide identity & payment verification"
+                data-kind="Customer"
+                data-index="CA-4"
+                data-purpose="Confirm legitimate identity and funding source."
+                data-inputs="Payment card, business details, verification codes."
+                data-outputs="Verified account and payment profile."
+                data-evidence="Verification screens, MFA prompts, payment confirmation."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon customer">CA</div>
+                  <div class="stage-title">Provide identity & payment verification</div>
+                </div>
+                <div class="stage-meta">
+                  Customer completes verification and billing details as requested.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Verification</span>
+                  <span class="stage-index">4</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Customer Actions"
+                data-title="Configure initial settings"
+                data-kind="Customer"
+                data-index="CA-5"
+                data-purpose="Define core tenant and resource configuration."
+                data-inputs="Preferred region, naming conventions, governance choices."
+                data-outputs="Initial resource groups and baseline settings."
+                data-evidence="Onboarding wizard, configuration forms."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon customer">CA</div>
+                  <div class="stage-title">Configure initial settings</div>
+                </div>
+                <div class="stage-meta">
+                  Customer chooses region, resource groups, and basic governance settings.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Configuration</span>
+                  <span class="stage-index">5</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Customer Actions"
+                data-title="Receive onboarding guidance"
+                data-kind="Customer"
+                data-index="CA-6"
+                data-purpose="Understand recommended next steps and best practices."
+                data-inputs="Email prompts, portal guides, learning paths."
+                data-outputs="Awareness of how to deploy and secure workloads."
+                data-evidence="Emails, in-portal guides, learning links."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon customer">CA</div>
+                  <div class="stage-title">Receive onboarding guidance</div>
+                </div>
+                <div class="stage-meta">
+                  Customer reads quickstart material and recommended Azure journeys.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Enablement</span>
+                  <span class="stage-index">6</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Customer Actions"
+                data-title="Deploy first workload"
+                data-kind="Customer"
+                data-index="CA-7"
+                data-purpose="Launch initial application or infrastructure on Azure."
+                data-inputs="Templates, resource definitions, deployment parameters."
+                data-outputs="Running workloads in chosen subscription."
+                data-evidence="Deployment success notifications, resource views."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon customer">CA</div>
+                  <div class="stage-title">Deploy first workload</div>
+                </div>
+                <div class="stage-meta">
+                  Customer uses templates or wizards to deploy initial resources.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Deployment</span>
+                  <span class="stage-index">7</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Customer Actions"
+                data-title="Request support if needed"
+                data-kind="Customer"
+                data-index="CA-8"
+                data-purpose="Resolve issues during or after onboarding."
+                data-inputs="Support ticket details, logs, error messages."
+                data-outputs="Support case created and triaged."
+                data-evidence="Support portal, case confirmation, communication thread."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon customer">CA</div>
+                  <div class="stage-title">Request support if needed</div>
+                </div>
+                <div class="stage-meta">
+                  Customer opens a ticket or uses virtual agent for assistance.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Support</span>
+                  <span class="stage-index">8</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LINE CONNECTOR -->
+          <div class="connector-row">
+            <div class="connector-dot"></div>
+            <div class="connector-line"></div>
+          </div>
+
+          <!-- FRONTSTAGE ACTIONS -->
+          <div class="swimlane" data-lane="frontstage">
+            <div class="lane-label-wrap">
+              <div class="lane-label-main">
+                <span class="lane-chip">FS</span> Frontstage Actions
+              </div>
+              <div class="lane-hint">Azure Portal + UI flows visible to customer</div>
+            </div>
+            <div class="lane-stages">
+              <div
+                class="stage-card"
+                data-lane="Frontstage Actions"
+                data-title="Present pricing & product pages"
+                data-kind="Frontstage"
+                data-index="FS-1"
+                data-purpose="Expose Azure capabilities and cost models."
+                data-inputs="Catalog data, regional availability, marketing content."
+                data-outputs="Dynamic pricing views tailored by region and currency."
+                data-evidence="Dynamic pricing calculator, service tiles, region selector."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon frontstage">FS</div>
+                  <div class="stage-title">Present pricing & product pages</div>
+                </div>
+                <div class="stage-meta">
+                  Azure site displays calculators, service descriptions, and comparison tools.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Web UX</span>
+                  <span class="stage-index">1</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Frontstage Actions"
+                data-title="Account creation & sign-in UI"
+                data-kind="Frontstage"
+                data-index="FS-2"
+                data-purpose="Guide user through account creation and MFA setup."
+                data-inputs="User details, security requirements."
+                data-outputs="Account creation flow, MFA prompts."
+                data-evidence="Sign-up/sign-in screens, MFA dialogs."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon frontstage">FS</div>
+                  <div class="stage-title">Account creation & sign-in UI</div>
+                </div>
+                <div class="stage-meta">
+                  UI handles Microsoft identity creation, sign-in, and MFA prompts.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Identity UX</span>
+                  <span class="stage-index">2</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Frontstage Actions"
+                data-title="Subscription wizard"
+                data-kind="Frontstage"
+                data-index="FS-3"
+                data-purpose="Capture required data to create an Azure subscription."
+                data-inputs="Offer catalog, tenant type, localization settings."
+                data-outputs="Structured subscription request object."
+                data-evidence="Azure Portal subscription setup wizard."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon frontstage">FS</div>
+                  <div class="stage-title">Subscription wizard</div>
+                </div>
+                <div class="stage-meta">Guided subscription creation flow in Azure Portal.</div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Portal</span>
+                  <span class="stage-index">3</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Frontstage Actions"
+                data-title="Verification & payment screens"
+                data-kind="Frontstage"
+                data-index="FS-4"
+                data-purpose="Collect and validate payment and identity inputs."
+                data-inputs="Card details, billing address, legal entity information."
+                data-outputs="Payment token, verification submission."
+                data-evidence="Secure payment form, validation alerts, success banners."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon frontstage">FS</div>
+                  <div class="stage-title">Verification & payment screens</div>
+                </div>
+                <div class="stage-meta">
+                  UI walks customer through billing and verification steps.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Billing UX</span>
+                  <span class="stage-index">4</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Frontstage Actions"
+                data-title="Onboarding wizard & templates"
+                data-kind="Frontstage"
+                data-index="FS-5"
+                data-purpose="Help customers configure initial environment quickly."
+                data-inputs="Best-practice templates, governance policies."
+                data-outputs="Configured onboarding wizard path."
+                data-evidence="Step-by-step wizard, suggested templates."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon frontstage">FS</div>
+                  <div class="stage-title">Onboarding wizard & templates</div>
+                </div>
+                <div class="stage-meta">
+                  Portal surfaces recommended workflows and templates.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Guided setup</span>
+                  <span class="stage-index">5</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Frontstage Actions"
+                data-title="Quickstart guides & emails"
+                data-kind="Frontstage"
+                data-index="FS-6"
+                data-purpose="Deliver contextual learning after subscription creation."
+                data-inputs="Customer profile, selected services, language."
+                data-outputs="Targeted guidance on next steps."
+                data-evidence="In-portal tips, email onboarding series."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon frontstage">FS</div>
+                  <div class="stage-title">Quickstart guides & emails</div>
+                </div>
+                <div class="stage-meta">
+                  Customer receives contextual learning resources in the Portal and via email.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Education</span>
+                  <span class="stage-index">6</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Frontstage Actions"
+                data-title="Deployment & status notifications"
+                data-kind="Frontstage"
+                data-index="FS-7"
+                data-purpose="Expose deployment progress and outcomes."
+                data-inputs="ARM deployment events, telemetry."
+                data-outputs="Real-time status updates and logs."
+                data-evidence="Notification toasts, deployment blades, activity logs."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon frontstage">FS</div>
+                  <div class="stage-title">Deployment & status notifications</div>
+                </div>
+                <div class="stage-meta">
+                  Portal shows resource deployment progress, success, or failure states.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Feedback</span>
+                  <span class="stage-index">7</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Frontstage Actions"
+                data-title="Support intake: portal & virtual agent"
+                data-kind="Frontstage"
+                data-index="FS-8"
+                data-purpose="Capture support issues and route them appropriately."
+                data-inputs="User-submitted ticket data, authentication context."
+                data-outputs="Support case with metadata and priority."
+                data-evidence="Support portal form, chat interface, confirmation."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon frontstage">FS</div>
+                  <div class="stage-title">Support intake: portal & virtual agent</div>
+                </div>
+                <div class="stage-meta">
+                  Customer opens cases or chats via support portal or virtual agent.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Support UX</span>
+                  <span class="stage-index">8</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LINE CONNECTOR -->
+          <div class="connector-row">
+            <div class="connector-dot"></div>
+            <div class="connector-line"></div>
+          </div>
+
+          <!-- BACKSTAGE ACTIONS -->
+          <div class="swimlane" data-lane="backstage">
+            <div class="lane-label-wrap">
+              <div class="lane-label-main">
+                <span class="lane-chip">BA</span> Backstage Actions
+              </div>
+              <div class="lane-hint">Invisible automation and provisioning flows</div>
+            </div>
+            <div class="lane-stages">
+              <div
+                class="stage-card"
+                data-lane="Backstage Actions"
+                data-title="Service availability & capacity checks"
+                data-kind="Backstage"
+                data-index="BA-1"
+                data-purpose="Ensure target region can support new workloads."
+                data-inputs="Capacity telemetry, regional limits, service health."
+                data-outputs="Decision to allow or restrict region selections."
+                data-evidence="Available region options and error messages when limited."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon backstage">BA</div>
+                  <div class="stage-title">Service availability & capacity checks</div>
+                </div>
+                <div class="stage-meta">
+                  Systems validate regional capacity and service health behind the scenes.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Capacity</span>
+                  <span class="stage-index">1</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Backstage Actions"
+                data-title="Identity token & directory setup"
+                data-kind="Backstage"
+                data-index="BA-2"
+                data-purpose="Create and configure identities in directory services."
+                data-inputs="User account data, tenant configuration."
+                data-outputs="Tokens and directory objects needed for Azure access."
+                data-evidence="Seamless sign-in and access within the Portal."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon backstage">BA</div>
+                  <div class="stage-title">Identity token & directory setup</div>
+                </div>
+                <div class="stage-meta">
+                  Back-end identity services generate tokens and directory records.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">AAD</span>
+                  <span class="stage-index">2</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Backstage Actions"
+                data-title="Subscription provisioning API calls"
+                data-kind="Backstage"
+                data-index="BA-3"
+                data-purpose="Instantiate Azure subscription in platform systems."
+                data-inputs="Subscription request payload, org details."
+                data-outputs="Active subscription object associated to tenant."
+                data-evidence="New subscription appears in Azure Portal."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon backstage">BA</div>
+                  <div class="stage-title">Subscription provisioning API calls</div>
+                </div>
+                <div class="stage-meta">
+                  ARM and internal APIs create the subscription and link it to the tenant.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Provisioning</span>
+                  <span class="stage-index">3</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Backstage Actions"
+                data-title="Risk scoring & fraud checks"
+                data-kind="Backstage"
+                data-index="BA-4"
+                data-purpose="Identify risky sign-ups and prevent abuse."
+                data-inputs="Payment profile, IP intelligence, historical data."
+                data-outputs="Approval, higher scrutiny, or block decision."
+                data-evidence="Additional verification prompts, occasional rejections."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon backstage">BA</div>
+                  <div class="stage-title">Risk scoring & fraud checks</div>
+                </div>
+                <div class="stage-meta">
+                  Internal tools evaluate fraud risk and credit before activation.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Risk</span>
+                  <span class="stage-index">4</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Backstage Actions"
+                data-title="Tenant initialization & provider registration"
+                data-kind="Backstage"
+                data-index="BA-5"
+                data-purpose="Prepare environment so resource types can be deployed."
+                data-inputs="Tenant metadata, selected services."
+                data-outputs="Registered providers and baseline policies."
+                data-evidence="Ability to create resources without manual registration."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon backstage">BA</div>
+                  <div class="stage-title">Tenant initialization & provider registration</div>
+                </div>
+                <div class="stage-meta">
+                  System registers required resource providers and initializes tenant state.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Tenant setup</span>
+                  <span class="stage-index">5</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Backstage Actions"
+                data-title="Email workflow & recommendation engine"
+                data-kind="Backstage"
+                data-index="BA-6"
+                data-purpose="Trigger personalized onboarding communications."
+                data-inputs="Customer profile, service selections, usage telemetry."
+                data-outputs="Targeted onboarding emails and in-portal prompts."
+                data-evidence="Tailored guidance content and campaign cadence."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon backstage">BA</div>
+                  <div class="stage-title">Email workflow & recommendation engine</div>
+                </div>
+                <div class="stage-meta">
+                  Automated workflows send onboarding emails and suggestions.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Automation</span>
+                  <span class="stage-index">6</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Backstage Actions"
+                data-title="Deployment validation & health checks"
+                data-kind="Backstage"
+                data-index="BA-7"
+                data-purpose="Confirm deployed resources are healthy and compliant."
+                data-inputs="Deployment logs, telemetry, policy evaluations."
+                data-outputs="Success, warnings, or failure states."
+                data-evidence="Post-deployment status indicators and alerts."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon backstage">BA</div>
+                  <div class="stage-title">Deployment validation & health checks</div>
+                </div>
+                <div class="stage-meta">
+                  Systems monitor deployments, health, and policy compliance.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Monitoring</span>
+                  <span class="stage-index">7</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Backstage Actions"
+                data-title="Support routing and escalation logic"
+                data-kind="Backstage"
+                data-index="BA-8"
+                data-purpose="Route issues to the right support tier or automation path."
+                data-inputs="Ticket metadata, severity, entitlement, telemetry."
+                data-outputs="Assignment to queues, self-serve flows, or engineers."
+                data-evidence="Support updates, initial responses, automatic suggestions."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon backstage">BA</div>
+                  <div class="stage-title">Support routing and escalation logic</div>
+                </div>
+                <div class="stage-meta">
+                  Rules engines decide between self-serve, standard, or escalated support.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Routing</span>
+                  <span class="stage-index">8</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LINE CONNECTOR -->
+          <div class="connector-row">
+            <div class="connector-dot"></div>
+            <div class="connector-line"></div>
+          </div>
+
+          <!-- SUPPORT PROCESSES -->
+          <div class="swimlane" data-lane="support">
+            <div class="lane-label-wrap">
+              <div class="lane-label-main">
+                <span class="lane-chip">SP</span> Support Processes
+              </div>
+              <div class="lane-hint">Enabling systems and platforms</div>
+            </div>
+            <div class="lane-stages">
+              <div
+                class="stage-card"
+                data-lane="Support Processes"
+                data-title="Billing & ERP systems"
+                data-kind="Support"
+                data-index="SP-1"
+                data-purpose="Manage customer billing, invoicing, and financial records."
+                data-inputs="Subscription usage, pricing rules, payment status."
+                data-outputs="Invoices, account balances, credit decisions."
+                data-evidence="Billing section in Portal, invoices, payment history."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon support">SP</div>
+                  <div class="stage-title">Billing & ERP systems</div>
+                </div>
+                <div class="stage-meta">
+                  Billing platforms record subscription usage and generate invoices.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Billing</span>
+                  <span class="stage-index">1</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Support Processes"
+                data-title="Azure Active Directory services"
+                data-kind="Support"
+                data-index="SP-2"
+                data-purpose="Provide identity, access control, and tenant directories."
+                data-inputs="User objects, group assignments, security policies."
+                data-outputs="Auth tokens, role assignments, access control decisions."
+                data-evidence="Access to Portal and resources with proper permissions."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon support">SP</div>
+                  <div class="stage-title">Azure Active Directory services</div>
+                </div>
+                <div class="stage-meta">
+                  Directory services support authentication and authorization flows.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Identity</span>
+                  <span class="stage-index">2</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Support Processes"
+                data-title="Azure Resource Manager (ARM)"
+                data-kind="Support"
+                data-index="SP-3"
+                data-purpose="Orchestrate creation and management of Azure resources."
+                data-inputs="ARM templates, deployment parameters, policies."
+                data-outputs="Provisioned resources and deployment state."
+                data-evidence="Resources visible in Portal and APIs."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon support">SP</div>
+                  <div class="stage-title">Azure Resource Manager (ARM)</div>
+                </div>
+                <div class="stage-meta">
+                  ARM executes deployment plans and maintains resource state.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Orchestration</span>
+                  <span class="stage-index">3</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Support Processes"
+                data-title="Fraud & credit systems"
+                data-kind="Support"
+                data-index="SP-4"
+                data-purpose="Evaluate risk profile of new sign-ups and payments."
+                data-inputs="Payment metadata, reputation signals, historical behavior."
+                data-outputs="Fraud scores, approval/decline decisions."
+                data-evidence="Occasional additional verification or sign-up denial."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon support">SP</div>
+                  <div class="stage-title">Fraud & credit systems</div>
+                </div>
+                <div class="stage-meta">
+                  Dedicated tooling evaluates fraud and credit risk in the background.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Risk engine</span>
+                  <span class="stage-index">4</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Support Processes"
+                data-title="Documentation & learning platform"
+                data-kind="Support"
+                data-index="SP-5"
+                data-purpose="Host and deliver docs, samples, and training content."
+                data-inputs="Authoring content, product updates, localization."
+                data-outputs="Docs pages, tutorials, learning paths."
+                data-evidence="Documentation site, learn modules, in-portal help links."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon support">SP</div>
+                  <div class="stage-title">Documentation & learning platform</div>
+                </div>
+                <div class="stage-meta">
+                  CMS and learning systems power help content and tutorials.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Knowledge</span>
+                  <span class="stage-index">5</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Support Processes"
+                data-title="Monitoring & telemetry pipelines"
+                data-kind="Support"
+                data-index="SP-6"
+                data-purpose="Collect and route logs, metrics, and alerts."
+                data-inputs="Resource metrics, log streams, health probes."
+                data-outputs="Dashboards, alerts, anomaly detection."
+                data-evidence="Health views, alerts surfaced in Portal or email."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon support">SP</div>
+                  <div class="stage-title">Monitoring & telemetry pipelines</div>
+                </div>
+                <div class="stage-meta">
+                  Observability stack powers status and alerting for workloads.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Observability</span>
+                  <span class="stage-index">6</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Support Processes"
+                data-title="Support CRM & engineering queues"
+                data-kind="Support"
+                data-index="SP-7"
+                data-purpose="Track and route customer issues to support and engineering."
+                data-inputs="Support tickets, telemetry, entitlement data."
+                data-outputs="Assigned cases, work items, resolution history."
+                data-evidence="Status updates, case timelines, resolution notes."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon support">SP</div>
+                  <div class="stage-title">Support CRM & engineering queues</div>
+                </div>
+                <div class="stage-meta">
+                  CRM and bug tracking systems manage tickets and escalations.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Case mgmt</span>
+                  <span class="stage-index">7</span>
+                </div>
+              </div>
+
+              <div
+                class="stage-card"
+                data-lane="Support Processes"
+                data-title="Playbooks & knowledge base"
+                data-kind="Support"
+                data-index="SP-8"
+                data-purpose="Standardize steps for handling common onboarding issues."
+                data-inputs="Incident patterns, product changes, field feedback."
+                data-outputs="Updated runbooks and support articles."
+                data-evidence="Consistent responses and faster time-to-resolution."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon support">SP</div>
+                  <div class="stage-title">Playbooks & knowledge base</div>
+                </div>
+                <div class="stage-meta">
+                  Runbooks and KB articles guide support and engineering responses.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Runbooks</span>
+                  <span class="stage-index">8</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LINE CONNECTOR -->
+          <div class="connector-row">
+            <div class="connector-dot"></div>
+            <div class="connector-line"></div>
+          </div>
+
+          <!-- EVIDENCE -->
+          <div class="swimlane" data-lane="evidence">
+            <div class="lane-label-wrap">
+              <div class="lane-label-main">
+                <span class="lane-chip">EV</span> Evidence
+              </div>
+              <div class="lane-hint">Touchpoints the customer can see</div>
+            </div>
+            <div class="lane-stages">
+              <div
+                class="stage-card"
+                data-lane="Evidence"
+                data-title="Customer-visible touchpoints"
+                data-kind="Evidence"
+                data-index="EV-1"
+                data-purpose="Summarize key artifacts exposed along the journey."
+                data-inputs="UX flows, notifications, emails, documentation."
+                data-outputs="Consistent, trustworthy signals of progress and status."
+                data-evidence="All listed evidence elements across the journey."
+              >
+                <div class="stage-header">
+                  <div class="stage-icon evidence">EV</div>
+                  <div class="stage-title">Customer-visible touchpoints</div>
+                </div>
+                <div class="stage-meta">
+                  Core evidence across onboarding and early use of Azure.
+                </div>
+                <div class="stage-foot">
+                  <span class="stage-tag">Artifacts</span>
+                  <span class="stage-index">1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Evidence chips row -->
+        <div style="margin-top: 8px; position: relative; z-index: 2;">
+          <div class="detail-label">Key Evidence Along the Journey</div>
+          <div class="evidence-chips">
+            <span class="evidence-chip">Azure pricing & product pages</span>
+            <span class="evidence-chip">Microsoft account creation & MFA screens</span>
+            <span class="evidence-chip">Subscription confirmation email</span>
+            <span class="evidence-chip">Azure Portal subscription list</span>
+            <span class="evidence-chip">Onboarding wizard & quickstart blades</span>
+            <span class="evidence-chip">Deployment status notifications & logs</span>
+            <span class="evidence-chip">Health dashboards & alerts</span>
+            <span class="evidence-chip">Support portal & case timeline</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAILS PANEL -->
+    <section id="details">
+      <div class="section-header">
+        <div>
+          <div class="section-title">
+            Stage Details Panel
+            <span class="section-title-pill">Click a card in any lane to populate</span>
+          </div>
+        </div>
+        <div class="section-description">
+          The panel below highlights the selected stage, its purpose, inputs, outputs, and evidence.
+          This helps connect the visual blueprint to deeper operational analysis and documentation.
+        </div>
+      </div>
+      <hr class="divider" />
+
+      <div class="details-layout">
+        <div class="detail-main" id="detail-main">
+          <div class="detail-header">
+            <div class="detail-title-wrap">
+              <div class="detail-title" id="detail-title">Select a stage in the blueprint</div>
+              <div class="detail-sub" id="detail-sub">
+                Hover over any card to preview it. Click to lock the selection and see its operational
+                view here.
+              </div>
+            </div>
+            <div class="detail-badges" id="detail-badges">
+              <span class="detail-pill">No stage selected</span>
+            </div>
+          </div>
+          <div class="detail-body">
+            <div class="detail-grid">
+              <div>
+                <div class="detail-label">Lane</div>
+                <div class="detail-highlight" id="detail-lane">—</div>
+              </div>
+              <div>
+                <div class="detail-label">Stage ID</div>
+                <div class="detail-highlight" id="detail-index">—</div>
+              </div>
+              <div>
+                <div class="detail-label">Purpose</div>
+                <div id="detail-purpose">Click a stage card to load its details.</div>
+              </div>
+              <div>
+                <div class="detail-label">Typical Evidence</div>
+                <div id="detail-evidence">Customer-visible artifacts will appear here.</div>
+              </div>
+            </div>
+            <div class="detail-grid" style="margin-top: 10px;">
+              <div>
+                <div class="detail-label">Key Inputs</div>
+                <div id="detail-inputs">—</div>
+              </div>
+              <div>
+                <div class="detail-label">Key Outputs</div>
+                <div id="detail-outputs">—</div>
+              </div>
+            </div>
+            <div class="detail-hint">
+              Tip: Use this view in presentations to link what the class sees on the swimlanes
+              to concrete operational details and metrics you want to emphasize.
+            </div>
+          </div>
+        </div>
+
+        <aside class="detail-side">
+          <div class="detail-side-title">Operational Lenses</div>
+          <ul class="detail-side-list">
+            <li class="detail-side-item">
+              <span class="detail-side-label">Perspective</span>
+              <span class="detail-side-value" id="lens-perspective">
+                Customer + service blueprint
+              </span>
+            </li>
+            <li class="detail-side-item">
+              <span class="detail-side-label">Theme</span>
+              <span class="detail-side-value" id="lens-theme">
+                Process mapping / service design
+              </span>
+            </li>
+            <li class="detail-side-item">
+              <span class="detail-side-label">Focus</span>
+              <span class="detail-side-value" id="lens-focus">
+                Azure subscription onboarding
+              </span>
+            </li>
+            <li class="detail-side-item">
+              <span class="detail-side-label">Granularity</span>
+              <span class="detail-side-value" id="lens-granularity">
+                High-level journey stages
+              </span>
+            </li>
+          </ul>
+          <div class="detail-side-footer">
+            Use the blueprint lanes to discuss lines of interaction and visibility, then pivot to
+            this panel to talk about inputs, outputs, and how Azure’s operations strategy shows up
+            at each step.
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const stageCards = document.querySelectorAll(".stage-card");
+      const detailTitle = document.getElementById("detail-title");
+      const detailSub = document.getElementById("detail-sub");
+      const detailLane = document.getElementById("detail-lane");
+      const detailIndex = document.getElementById("detail-index");
+      const detailPurpose = document.getElementById("detail-purpose");
+      const detailEvidence = document.getElementById("detail-evidence");
+      const detailInputs = document.getElementById("detail-inputs");
+      const detailOutputs = document.getElementById("detail-outputs");
+      const detailBadges = document.getElementById("detail-badges");
+
+      function clearActive() {
+        stageCards.forEach((card) => card.classList.remove("active"));
+      }
+
+      function setDetailsFromCard(card) {
+        const lane = card.getAttribute("data-lane") || "—";
+        const title = card.getAttribute("data-title") || "Selected stage";
+        const kind = card.getAttribute("data-kind") || "";
+        const index = card.getAttribute("data-index") || "—";
+        const purpose = card.getAttribute("data-purpose") || "—";
+        const evidence = card.getAttribute("data-evidence") || "—";
+        const inputs = card.getAttribute("data-inputs") || "—";
+        const outputs = card.getAttribute("data-outputs") || "—";
+
+        detailTitle.textContent = title;
+        detailSub.textContent = purpose;
+        detailLane.textContent = lane;
+        detailIndex.textContent = index;
+        detailPurpose.textContent = purpose;
+        detailEvidence.textContent = evidence;
+        detailInputs.textContent = inputs;
+        detailOutputs.textContent = outputs;
+
+        // Update badges
+        detailBadges.innerHTML = "";
+        const badge1 = document.createElement("span");
+        badge1.className = "detail-pill";
+        badge1.textContent = kind || "Stage";
+        detailBadges.appendChild(badge1);
+
+        const badge2 = document.createElement("span");
+        badge2.className = "detail-pill";
+        badge2.textContent = lane;
+        detailBadges.appendChild(badge2);
+
+        const badge3 = document.createElement("span");
+        badge3.className = "detail-pill";
+        badge3.textContent = "ID " + index;
+        detailBadges.appendChild(badge3);
+      }
+
+      stageCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          clearActive();
+          card.classList.add("active");
+          setDetailsFromCard(card);
+        });
+
+        card.addEventListener("keypress", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            clearActive();
+            card.classList.add("active");
+            setDetailsFromCard(card);
+          }
+        });
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", card.getAttribute("data-title") || "Blueprint stage");
+      });
+    })();
+  </script>
+</body>
+</html>
